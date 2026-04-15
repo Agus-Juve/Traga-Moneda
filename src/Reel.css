@@ -1,0 +1,79 @@
+.reel {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #0f0f18, #1a1a28);
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.6),
+    inset 0 -2px 4px rgba(255,255,255,0.03);
+}
+
+/* Reflejo superior */
+.reel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.05), transparent);
+  border-radius: 12px 12px 0 0;
+  pointer-events: none;
+}
+
+/* Linea de scaneo */
+.reel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--purple), transparent);
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  from { top: 0; opacity: 1; }
+  to   { top: 100%; opacity: 0; }
+}
+
+.reel-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.reel-symbol {
+  font-size: 3rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+  user-select: none;
+}
+/* ANIMACION DE GIRO */
+.reel-girando {
+  border-color: var(--purple);
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.6),
+    0 0 12px var(--purple-glow);
+}
+
+.reel-girando .reel-symbol {
+  animation: spinSymbol 0.08s linear infinite;
+}
+
+@keyframes spinSymbol {
+  0%   { transform: translateY(0)     scale(1);    opacity: 1; }
+  25%  { transform: translateY(-8px)  scale(0.85); opacity: 0.6; }
+  50%  { transform: translateY(0)     scale(0.7);  opacity: 0.3; }
+  75%  { transform: translateY(8px)   scale(0.85); opacity: 0.6; }
+  100% { transform: translateY(0)     scale(1);    opacity: 1; }
+}
